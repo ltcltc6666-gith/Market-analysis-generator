@@ -63,10 +63,17 @@ py -3 -m pip install openpyxl pymysql
 python3 分析表自动处理/scripts/run_database_pipeline.py
 ```
 
+生成指定 D 日的分析表：
+
+```bash
+python3 分析表自动处理/scripts/run_database_pipeline.py --date 2026-06-23
+```
+
 Windows PowerShell 如使用 Python Launcher：
 
 ```powershell
 py -3 分析表自动处理/scripts/run_database_pipeline.py
+py -3 分析表自动处理/scripts/run_database_pipeline.py --date 2026-06-23
 ```
 
 该脚本会依次完成：数据库取数 → 合并原始数据 → 第一层原始数据通表检验 → 生成市场分析表 → 第二层市场分析表通表检验 → 清理 5 个单独取数过程表。最终保留带日期后缀的合并原始数据表和市场分析表。
@@ -203,7 +210,13 @@ DAILY_PRICE_DATE_RANGES=YYYY-01-01:D+1
 # RAW_DATA_D=YYYY-MM-DD
 ```
 
-复制 `.env.example` 后，需要把 `YYYY` 替换为目标分析年份，例如分析 2026 年数据时替换为 `2026`。`RAW_DATA_D` 是可选项，未设置时默认使用运行当天作为 D 日；如需复现指定日期，可在 `.env` 中取消注释并设置为 `YYYY-MM-DD`。`D+1`、`D+5` 会基于 D 日计算，`LATEST` 会读取对应数据库中的最新日期。分时市场披露、天气、滚搓市场成交均价、出清价格和分日价格分析可以使用不同截止日期。分时类 96 点数据会按每 4 点算术均值转换为 24 点；出清价格会按每 4 点的 `SUM(price*energy)/SUM(energy)` 转换为 24 点。
+复制 `.env.example` 后，需要把 `YYYY` 替换为目标分析年份，例如分析 2026 年数据时替换为 `2026`。`RAW_DATA_D` 是可选项，未设置时默认使用运行当天作为 D 日；如需复现指定日期，可在 `.env` 中取消注释并设置为 `YYYY-MM-DD`。一键脚本也支持临时指定 D 日：
+
+```bash
+python3 分析表自动处理/scripts/run_database_pipeline.py --date 2026-06-23
+```
+
+D 日优先级为：命令行 `--date` > `.env` 中的 `RAW_DATA_D` > 运行当天。`--date` 只影响本次运行，不会修改 `.env`。`D+1`、`D+5` 会基于 D 日计算，`LATEST` 会读取对应数据库中的最新日期。分时市场披露、天气、滚搓市场成交均价、出清价格和分日价格分析可以使用不同截止日期。分时类 96 点数据会按每 4 点算术均值转换为 24 点；出清价格会按每 4 点的 `SUM(price*energy)/SUM(energy)` 转换为 24 点。
 
 天气 sheet 使用 `db_multi_weather.weather_feature_ec_app`，筛选 `province_id=12`、`is_recent=1`，并按 `weather_name` 获取风速、光照、温度、降水。天气库中的 `00:00:00` 会映射到输出表的 `时间=1`。
 

@@ -26,6 +26,11 @@ def load_env(path: Path) -> dict[str, str]:
             continue
         key, value = line.split("=", 1)
         env[key.strip()] = value.strip().strip("'").strip('"')
+
+    # Allow one-off runs to override the D-day anchor without editing .env.
+    raw_data_d = os.environ.get("RAW_DATA_D", "").strip()
+    if raw_data_d:
+        env["RAW_DATA_D"] = raw_data_d
     return env
 
 

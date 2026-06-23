@@ -18,6 +18,12 @@ agent_created: true
 python3 分析表自动处理/scripts/run_database_pipeline.py
 ```
 
+如需临时指定D日，不修改`.env`，使用：
+
+```bash
+python3 分析表自动处理/scripts/run_database_pipeline.py --date 2026-06-23
+```
+
 该脚本会自动完成下面全部步骤，并且只有在两层通表检验都通过后才清理单独取数过程文件。
 
 1. 从数据库生成5张原始数据过程sheet：
@@ -132,7 +138,7 @@ python3 分析表自动处理/scripts/run_database_pipeline.py
 - 日期排序：YYYY-MM-DD格式按字符串排序；MM/DD格式按(月, 日)数值排序
 
 ### 数据库取数规则
-- 连接信息和日期范围写在项目根目录`.env`，`RAW_DATA_D`作为D日锚点；未设置时脚本使用运行当天。
+- 连接信息和日期范围写在项目根目录`.env`，`RAW_DATA_D`作为D日锚点；未设置时脚本使用运行当天。一键脚本支持`--date YYYY-MM-DD`临时指定D日，优先级为`--date` > `.env RAW_DATA_D` > 运行当天。
 - 分时市场披露：`db_ah`，多张96点表按每4点算术均值转为24点；竞价空间、开机容量、机组负载率按脚本公式计算。
 - 天气：`db_multi_weather.weather_feature_ec_app`，筛选`province_id=12`、`is_recent=1`、指定`weather_name`；表内为24点，`00:00:00`映射到输出`时间=1`。
 - 滚搓市场成交均价：`db_trade.t_pub_rollmatch_deal_total`，筛选`province_id=9`，注意与其他sheet的`province_id=12`不同。
@@ -163,7 +169,7 @@ python3 分析表自动处理/scripts/run_database_pipeline.py
 | 块间距 | 2空行 |
 | 冻结 | 第一列 (freeze_panes=B1) |
 | 标签列宽 | 20.5 |
-| 数据列宽 | 11.2 |
+| 数据列宽 | 12.0 |
 | 色阶方向 | 大值=红色(F8696B), 小值=绿色(63BE7B) |
 | 蓝色底色单元格 | 文本加粗 |
 
@@ -214,6 +220,12 @@ python3 分析表自动处理/scripts/generate_market_analysis.py <输入文件.
 
 ```bash
 python3 分析表自动处理/scripts/run_database_pipeline.py
+```
+
+临时指定D日：
+
+```bash
+python3 分析表自动处理/scripts/run_database_pipeline.py --date 2026-06-23
 ```
 
 默认执行以下脚本，输出`数据表/数据库获取_*.xlsx`过程文件：

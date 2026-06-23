@@ -510,7 +510,7 @@ def format_title_row(ws, row, n_cols):
         cell.border = BORDER_THIN
 
 
-def apply_column_widths(ws, n_cols, label_width=20.5, data_width=11.2):
+def apply_column_widths(ws, n_cols, label_width=20.5, data_width=12.0):
     """设置列宽"""
     ws.column_dimensions['A'].width = label_width
     for i in range(2, n_cols + 1):
@@ -926,7 +926,7 @@ def format_raw_data_sheet(ws, max_row, max_col):
                 font_size = cell.font.size if cell.font and cell.font.size else 11
                 # 考虑加粗
                 bold_factor = 1.2 if cell.font and cell.font.bold else 1.0
-                length = char_width * (font_size / 11.0) * bold_factor + 2
+                length = char_width * (font_size / 11.0) * bold_factor + 3
                 max_length = max(max_length, length)
         # 设置列宽（最小8，最大50）
         ws.column_dimensions[col_letter].width = max(8, min(50, max_length))
@@ -1005,7 +1005,7 @@ def create_sheet_daily_price_analysis(wb_out, wb_in):
                 chinese_count = sum(1 for ch in val_str if '\u4e00' <= ch <= '\u9fff')
                 font_size = cell.font.size if cell.font and cell.font.size else 11
                 bold_factor = 1.1 if (cell.font and cell.font.bold) else 1.0
-                length = (chinese_count * 2 + (len(val_str) - chinese_count)) * (font_size / 11.0) * 0.85 * bold_factor + 2
+                length = (chinese_count * 2 + (len(val_str) - chinese_count)) * (font_size / 11.0) * bold_factor + 3
                 max_length = max(max_length, length)
         ws.column_dimensions[col_letter].width = max(10, min(25, max_length))
 
