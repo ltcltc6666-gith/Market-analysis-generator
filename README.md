@@ -39,10 +39,34 @@
 cp .env.example .env
 ```
 
+Windows PowerShell 可使用：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+安装依赖：
+
+```bash
+python3 -m pip install openpyxl pymysql
+```
+
+Windows PowerShell 如使用 Python Launcher：
+
+```powershell
+py -3 -m pip install openpyxl pymysql
+```
+
 一键执行完整自动化流程：
 
 ```bash
 python3 分析表自动处理/scripts/run_database_pipeline.py
+```
+
+Windows PowerShell 如使用 Python Launcher：
+
+```powershell
+py -3 分析表自动处理/scripts/run_database_pipeline.py
 ```
 
 该脚本会依次完成：数据库取数 → 合并原始数据 → 第一层原始数据通表检验 → 生成市场分析表 → 第二层市场分析表通表检验 → 清理 5 个单独取数过程表。最终保留带日期后缀的合并原始数据表和市场分析表。
@@ -237,6 +261,18 @@ DAILY_PRICE_DATE_RANGES=YYYY-01-01:D+1
 2. 市场分析表通表检验：生成市场分析表后，检查 sheet、空表、冻结窗格和公式错误。
 
 天气数据如果存在未来时段缺失，输出表中对应单元格会留空，这是原始数据质量提示；是否接受需结合业务日期判断。
+
+## Windows 迁移说明
+
+项目脚本使用 `pathlib.Path` 定位项目根目录和 `数据表/`，不依赖 macOS 绝对路径；`.env` 读取时使用 UTF-8；Excel 文件通过 `openpyxl` 生成，中文 sheet 名和列名可以正常写入 `.xlsx`。
+
+需要注意：
+
+- Windows 上建议使用 Python 3.11+，并安装 `openpyxl`、`pymysql`。
+- `宋体` 是 Windows 常见字体，生成的 Excel 在 Windows 上通常比 macOS 更稳定；如果目标机器没有宋体，Excel 会自动字体替换，不影响数据生成。
+- 命令行建议用 PowerShell，并确认终端编码支持中文路径；若遇到中文路径问题，可把项目放在英文路径目录下运行。
+- `.env.example` 中的 `YYYY` 必须先替换为目标分析年份，否则日期解析会失败。
+- Git 已配置 `.gitattributes`，Python/Markdown 文件保持 LF 换行；Windows 上 Python 可以正常运行 LF 文件。
 
 ## 维护说明
 

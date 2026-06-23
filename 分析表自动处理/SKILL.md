@@ -205,7 +205,7 @@ python3 分析表自动处理/scripts/run_database_pipeline.py
 执行脚本，传入原始数据文件路径和输出文件路径：
 
 ```bash
-/Users/licj/.workbuddy/binaries/python/envs/default/bin/python3 分析表自动处理/scripts/generate_market_analysis.py <输入文件.xlsx> <输出文件.xlsx>
+python3 分析表自动处理/scripts/generate_market_analysis.py <输入文件.xlsx> <输出文件.xlsx>
 ```
 
 ### 数据库取数脚本
