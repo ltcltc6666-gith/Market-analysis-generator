@@ -1,0 +1,10 @@
+.env
+.env.local
+数据表/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local scratch/output files
+*.log
+*.tmp
